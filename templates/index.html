@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Security Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #121212; color: #00ff00; font-family: sans-serif; }
+        .feed { border: 5px solid #00ff00; border-radius: 15px; box-shadow: 0 0 20px #00ff00; }
+        .alert-active { background-color: #4a0000 !important; }
+    </style>
+</head>
+<body class="container text-center py-5">
+    <h1 class="mb-4">🛡️ AI SURVEILLANCE ACTIVE</h1>
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <img src="{{ url_for('video_feed') }}" class="feed img-fluid">
+        </div>
+    </div>
+    <audio id="beep" src="https://media.geeksforgeeks.org/wp-content/uploads/20190531135120/beep.mp3"></audio>
+
+    <script>
+        const beep = document.getElementById('beep');
+        async function check() {
+            const res = await fetch('/check_alert');
+            const data = await res.json();
+            if (data.alert) {
+                beep.play();
+                document.body.classList.add('alert-active');
+                setTimeout(() => document.body.classList.remove('alert-active'), 500);
+            }
+        }
+        setInterval(check, 1000);
+    </script>
+</body>
+</html>
